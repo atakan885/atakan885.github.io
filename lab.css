@@ -1,0 +1,145 @@
+/* Learning Lab shares the portfolio's local fonts, palette and motion settings. */
+#learning-lab{
+ --cool:#e0e9fa;--warm:#fbe4d8;--ok:#dbeadd;
+ --secondary:#3c5397;--good:#1a623e;
+ border:0;border-top:1px solid var(--line);border-radius:0;padding:52px 0 74px;
+ background:none;margin:0;font:17px/1.53 DM,Arial,sans-serif;letter-spacing:-.014em;
+ color:var(--ink);overflow-wrap:anywhere
+}
+[data-theme=dark] #learning-lab{--cool:#252f46;--warm:#412923;--ok:#203a2b;--secondary:#b1c8ff;--good:#aae1b8}
+.lab-intro{display:grid;grid-template-columns:30% 1fr;gap:3%;align-items:center;margin-bottom:32px}
+.lab-intro h2{font-size:clamp(34px,3.55vw,52px);letter-spacing:-.066em}
+.lab-intro sup{color:var(--signal);font:13px Mono,monospace;vertical-align:top;display:inline-block;margin:.4em 0 0 .68em}
+.lab-intro p{font-size:16px;max-width:70ch;color:var(--text);text-wrap:pretty}
+.lab-layout{display:grid;grid-template-columns:minmax(210px,26%) minmax(0,1fr);align-items:start;gap:clamp(22px,3.5vw,55px)}
+.lab-stage{min-width:0}
+.lab-menu{display:grid;gap:3px;position:sticky;top:calc(var(--bar) + 10px)}
+@media(max-height:700px){.lab-menu{position:static}}
+#learning-lab .lab-menu button{
+ display:flex;align-items:center;gap:12px;min-height:45px;padding:11px 12px;
+ border:1px solid transparent;text-align:left;background:none;line-height:1.28;
+ font-weight:400;font-size:clamp(14px,1.17vw,17px)
+}
+#learning-lab .lab-menu button span{font:12px Mono,monospace;color:var(--muted)}
+#learning-lab .lab-menu button:hover{background:var(--surface)}
+#learning-lab .lab-menu button[aria-current=true]{color:var(--bg);background:var(--ink)}
+#learning-lab .lab-menu button[aria-current=true] span{color:var(--bg)}
+#learning-lab .lab-picker{display:none}
+#learning-lab .demo-panel{
+ padding:clamp(22px,3.1vw,46px);margin:0;border:1px solid var(--line);
+ border-radius:18px;background:var(--bg);min-width:0;animation:none
+}
+#learning-lab .demo-panel>h3{font-size:clamp(26px,2.4vw,36px);line-height:1.1;margin:10px 0 17px}
+#learning-lab h4{margin:24px 0 12px;font-size:22px;letter-spacing:-.032em}
+#learning-lab h5{font-size:18px;letter-spacing:-.02em}
+#learning-lab p{max-width:74ch;text-wrap:pretty}
+#learning-lab :is(.lab-fine,.small-note){font-size:14px;line-height:1.45;color:var(--muted)}
+#learning-lab .eyebrow{color:var(--signal);font-size:12px}
+#learning-lab .exercise{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+#learning-lab .exercise:focus{outline:none}
+#learning-lab .exercise:focus-visible{outline:2px solid var(--signal);outline-offset:7px}
+.lab-choices,.lab-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+#learning-lab button{cursor:pointer;white-space:normal;overflow-wrap:anywhere}
+#learning-lab button:disabled{cursor:default}
+#learning-lab .lab-choices button{flex:1 1 152px;line-height:1.35;min-height:48px}
+#learning-lab .lab-choices button:hover,.add-sample button:hover{background:var(--surface)}
+#learning-lab :is(.lab-action,.lab-restart,.lab-actions button){width:fit-content}
+#learning-lab .lab-action{background:var(--ink);color:var(--bg);padding-inline:20px;font-weight:bold}
+#learning-lab .lab-action:hover{background:var(--secondary);color:var(--bg)}
+#learning-lab .lab-restart{border:none;background:none;padding:6px 0;min-height:35px;font-size:14px;text-decoration:underline;text-underline-offset:4px;color:var(--muted)}
+#learning-lab .lab-restart:hover{color:var(--signal)}
+#learning-lab .answer-space:empty,#learning-lab .practice-goal p:empty{display:none}
+.answer-space .lab-action{margin-top:16px}
+.lab-feedback,.advice,.practice-goal{border-radius:12px;padding:18px 22px}
+.lab-feedback.good{background:var(--ok)}
+.lab-feedback.good>strong{color:var(--good)}
+.lab-feedback.rethink{background:var(--warm)}
+.lab-feedback p,.advice p{margin-top:5px;font-size:16px}
+.advice{background:var(--cool)}
+.advice .num{color:var(--secondary)}
+.design-note{border-top:1px solid var(--line);margin-top:24px;padding-top:16px}
+.design-note summary{list-style:none;display:flex;align-items:center;gap:9px;min-height:34px;width:fit-content;font-weight:bold;font-size:15px;cursor:pointer}
+.design-note summary:before{content:'+';font:20px Mono,monospace;color:var(--signal)}
+.design-note[open] summary:before{content:'−'}
+.design-note p{font-size:15px;margin-top:8px;color:var(--text)}
+.design-note>div{display:grid;justify-items:start;gap:7px;margin-top:12px}
+.design-note a{text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.design-note a:hover{color:var(--signal)}
+#learning-lab .demo-navigation{margin-block:16px 0;gap:6px}
+#learning-lab .demo-counter{font-size:12px;color:var(--muted)}
+/* Training examples and model probes */
+.specimens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.specimen{border-radius:12px;padding:18px 8px;display:grid;align-content:center;justify-items:center;gap:8px;text-align:center;background:var(--surface)}
+.specimen .item-name{font-size:14px;line-height:1.25;color:var(--text)}
+.specimen strong{font:15px/1.4 Mono,monospace}
+.token{display:block;width:40px;height:40px;margin-bottom:4px;background:var(--token)}
+.orange{--token:#ed5926}.blue{--token:#4568bd}
+.token.disc{border-radius:50%}
+.token.tri{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.probes{grid-template-columns:1fr 1fr}
+.add-sample{grid-template-columns:repeat(3,minmax(0,1fr))}
+#learning-lab .add-sample button{padding:0}
+.add-sample .specimen{background:none;height:100%}
+.model-line{display:flex;gap:6px 15px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.model-line span{font:13px Mono,monospace;color:var(--muted)}
+/* Physics and decisions */
+.pendulums{background:var(--surface);border-radius:14px;overflow:hidden;padding-block:12px 16px}
+.pendulum-view,.rod-labels{display:block;width:100%;max-width:550px;margin:auto}
+.rod-labels,.audit-data{display:grid;grid-template-columns:1fr 1fr}
+.pendulum-label{text-align:center;font-size:15px}
+.pendulum-label span{display:block;color:var(--secondary);font:17px Mono,monospace}
+.audit-data{gap:12px}
+.audit-period{background:var(--surface);border-radius:14px;padding:18px;display:grid;gap:4px}
+.audit-period strong{font-size:clamp(23px,2.3vw,34px);line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.audit-period span{font-size:14px;color:var(--muted)}
+.audit-period strong+span+strong{color:var(--secondary);font-size:22px}
+.audit-line{padding-top:10px;border-top:1px solid var(--line);font-size:15px}
+.desk{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr));padding:20px;border-radius:14px;background:var(--surface)}
+.fader-label{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px}
+#learning-lab .track label{margin:0;font-size:15px}
+.mix-number{font:20px Mono,monospace;color:var(--secondary)}
+.track meter{display:block;width:100%;height:15px;margin-top:10px}
+#learning-lab .track input{min-height:37px;margin:0;width:100%;cursor:pointer}
+#learning-lab .track .lab-fine{color:var(--secondary);font-weight:bold}
+/* Practice activities */
+.practice-goal{background:var(--surface);margin-top:18px;display:grid;justify-items:start;gap:12px}
+#learning-lab .practice-goal button{font-weight:bold}
+#learning-lab :is(.workflow-feedback,.diagnosis-feedback,.simulation-result,.adaptive-feedback,.clue-output):not(:empty){border-left:3px solid var(--brand);margin:16px 0;padding:6px 14px;font-weight:400}
+.clue-output{white-space:pre-line}
+#learning-lab .studio-revise{margin-left:8px}
+#learning-lab .studio-feedback-item p{font-size:16px}
+#learning-lab .studio-profiles button{min-width:0}
+#learning-lab .studio-builder select{font-size:16px;max-width:100%}
+#learning-lab .workflow-progress{padding-left:22px}
+@media(max-width:980px){
+ .lab-layout,.lab-intro{grid-template-columns:minmax(0,1fr);gap:14px}
+ .lab-menu{display:none}
+ #learning-lab .lab-picker{display:block;margin:0;font-size:14px}
+ #learning-lab .lab-picker select{font-size:16px;font-weight:bold;background:var(--surface);margin-top:4px;cursor:pointer}
+ .lab-intro{margin-bottom:20px}
+}
+@media(max-width:640px){
+ #learning-lab{font-size:16px;padding:36px 0 44px}
+ #learning-lab .demo-panel{padding:18px 14px;border-radius:13px}
+ #learning-lab .demo-panel>h3{font-size:25px}
+ .specimens{gap:7px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .specimen{padding:12px 5px;gap:5px}
+ .specimen .item-name,.specimen strong{font-size:13px}
+ .specimen .token{width:29px;height:29px}
+ .add-sample{grid-template-columns:minmax(0,1fr)}
+ .add-sample .specimen{grid-template-columns:auto 1fr auto;align-items:center;justify-items:start;gap:10px;padding:10px}
+ .add-sample .token{margin:0}
+ .lab-feedback,.advice,.practice-goal,.audit-period{padding:14px}
+ .pendulum-label{font-size:13px;padding:0 4px}
+ .audit-period .num{font-size:11px}
+ .desk{grid-template-columns:minmax(0,1fr);gap:10px;padding:14px}
+ .track{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px}
+ .fader-label{justify-content:flex-start;gap:12px}
+ .track meter{display:none}
+ #learning-lab .track input{grid-column:1/-1;grid-row:2}
+ .track .lab-fine{grid-column:2;grid-row:1}
+ #learning-lab .studio-revise{margin-left:0}
+ #learning-lab .demo-navigation button{font-size:14px;padding:9px 10px}
+ #learning-lab .lab-choices button{flex-basis:100%}
+}
+@media print{.lab-menu,.lab-picker,.demo-navigation{display:none!important}.lab-layout{display:block}}

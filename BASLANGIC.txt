@@ -1,9 +1,22 @@
-GITHUB PAGES GÜNCELLEME
+DR. ATAKAN ÇOBAN  /  PORTFOLYO
 
-ZIP'i açın. Atakan_Coban_HTML_Portfolio klasörünün içeriğini GitHub deponuzun köküne yükleyin ve mevcut dosyaları değiştirin. ZIP dosyasını veya dış klasörü yüklemeyin.
+Önizleme
+ZIP dosyasını tamamen çıkarın. Atakan_Coban_Portfolio klasöründeki index.html dosyasını açın. Almanca ana sayfa de.html dosyasıdır. Derleme veya kurulum gerekmez.
 
-Bu sürümde assets klasörü, learning-lab.js, preferences.js, favicon.ico, robots.txt, sitemap.xml ve 404.html de yüklenmelidir. Önceki büyük kart görselleri artık kullanılmıyor; depoda kalmaları sitenin yükleme hızını etkilemez.
+GitHub Pages
+Mevcut sitenin bir yedeğini alın. Atakan_Coban_Portfolio klasörünün içindekileri, assets ve fonts klasörleri dahil, deponuzun yayın dizinine kopyalayın. index.html doğrudan bu dizinde olmalıdır. Dış klasörü veya ZIP dosyasını yüklemeyin. Bu açıklama dosyasını yüklemeniz gerekmez.
 
-Ana sayfa: index.html. Almanca: de.html. Her proje için EN ve DE sayfaları vardır. Easy read / Einfach lesen kısa proje özetlerini gösterir; normal görünüm geliştirme sürecini, iş yeri uygulamalarını ve değerlendirme önerilerini içerir.
+İki dilde toplam sekiz proje var. Dosya adresleri ve yayın bağlantıları korunmuştur. Canonical, sosyal paylaşım, robots.txt ve sitemap.xml adresleri https://atakan885.github.io/ için ayarlandı. Farklı bir alan adına geçerseniz bunları güncelleyin.
 
-AI avatarı ve gösterge paneli önerilen ürünün temsili görselleridir. Etkileşimli örnekler yerel kurallarla çalışır.
+İçerik
+Ana sayfa ve proje metinleri HTML dosyalarındadır. Proje başlıklarını değiştirirseniz her iki dilde menü, proje kartı ve sonraki proje bağlantısını da güncelleyin. Kapak çizimleri HTML içinde SVG olarak yer alır. Koyu tema, okuma biçimi, dil ve galeri tercihleri tarayıcıda saklanır.
+
+Girişte kuantum kriptografisi deneyinin gerçek video karesi bulunur. Ziyaretçi görsele tıkladığında 1 dakika 14 saniyelik video oynatılır. Görselin altındaki başlık ilgili projeyi açar.
+
+Learning Lab / Lernlabor artık on etkinlik içerir. Menüden birini seçin. Etkinlik değiştirirken mevcut denemeler aynı sayfada korunur. Sayfayı yenileyince sıfırlanır. İngilizce giriş ai-development.html#learning-lab, Almanca giriş ai-development-de.html#learning-lab adresindedir. Etkinliği seçince oluşan bağlantıyı paylaşabilirsiniz.
+
+Yeni etkinlikler experiments.js içinde, önceki beş örnek ile gezinme kodu learning-lab.js içindedir. İki dilin içerikleri için ai-development.html ve ai-development-de.html dosyaları ile lab.css, style.css ve script.js birlikte kullanılmalıdır. Model eğitimi tarayıcıda gerçekleşir. Canlı üretken yapay zekâ API’si kullanılmaz. Rol oyununda önceden yazılmış yanıtlar, karar denetiminde ise temsili yapay zekâ önerileri vardır. Seslendirme özelliği tarayıcıya bağlıdır. Kaynak bağlantıları her etkinliğin altındadır. Örnekler prototiptir, öğrenme etkileri deneysel olarak doğrulanmamıştır.
+
+ZIP'teki eksik video, aynı çalışmanın tam kaydından (40507_2025_310_MOESM1_ESM.mp4) 480p olarak yeniden kodlandı. Ana sayfa ve sesli eğitmen sayfası aynı MP4 dosyasını kullanır.
+
+Yazı tiplerinin lisansları fonts klasöründedir. Sosyal paylaşım görselleri assets/cover.jpg ve assets/cover-de.jpg dosyalarıdır.

@@ -4,8 +4,43 @@ const rehearsalData={"en": {"responses": [[["I feel I have already let you down;
 document.querySelectorAll('.demo-carousel').forEach(demo=>{
  const de=demo.dataset.demoLanguage==='de',panels=[...demo.querySelectorAll('.demo-panel')];let current=0;
  const back=demo.querySelector('[data-demo-nav="back"]'),next=demo.querySelector('[data-demo-nav="next"]');
- function navigate(index){current=index;panels.forEach((p,i)=>p.hidden=i!==current);back.disabled=current===0;next.disabled=current===panels.length-1;demo.querySelector('.demo-counter').textContent=`${current+1} / ${panels.length}`;if(document.activeElement.disabled)(current===0?next:back).focus();}
- back.addEventListener('click',()=>navigate(Math.max(0,current-1)));next.addEventListener('click',()=>navigate(Math.min(panels.length-1,current+1)));
+ const jumps=[...demo.querySelectorAll('[data-jump]')],picker=demo.querySelector('#activity-picker');
+ const layout=demo.querySelector('.lab-layout');
+ function navigate(index,move=true){
+  if(!panels[index])return;
+  jumps.forEach((b,i)=>b.setAttribute('aria-current',String(i===index)));
+  current=index;
+  picker.value=String(index);
+  panels.forEach((p,i)=>{if(!p.hidden&&i!==index)p.dispatchEvent(new Event('leaveactivity'));p.hidden=i!==index});
+  back.disabled=index===0;next.disabled=index===panels.length-1;
+  demo.querySelector('.demo-counter').textContent=(current+1)+' / '+panels.length;
+  const active=panels[index];
+  if(move){
+   if(document.activeElement!==picker)active.focus({preventScroll:true});
+   layout.scrollIntoView({block:'start'});
+   if(window.speechSynthesis?.speaking)window.speechSynthesis.cancel();
+  }
+ }
+ function select(index){
+  if(!panels[index])return;
+  const hash='#'+panels[index].id;
+  if(window.location.hash===hash)navigate(index);
+  else window.location.hash=hash;
+ }
+ function fromLink(move){
+  const hash=window.location.hash;
+  if(move && hash==='#learning-lab'){navigate(0,false);return}
+  const i=panels.findIndex(p=>'#'+p.id===hash);
+  if(i>=0){
+   navigate(i,move);
+   if(!move)requestAnimationFrame(()=>layout.scrollIntoView({block:'start',behavior:'instant'}));
+  }
+ }
+ jumps.forEach((b,i)=>b.onclick=()=>select(i));
+ picker.onchange=()=>select(Number(picker.value));
+ back.addEventListener('click',()=>select(current-1));next.addEventListener('click',()=>select(current+1));
+ window.addEventListener('hashchange',()=>fromLink(true));
+ fromLink(false);
  const incoming=demo.querySelector('[data-sim="incoming"]'),team=demo.querySelector('[data-sim="team"]');
  function simulate(){const demand=Number(incoming.value),people=Number(team.value),capacity=people*10,queue=Math.max(0,demand-capacity);
   demo.querySelector('[data-value="incoming"]').textContent=demand;demo.querySelector('[data-value="team"]').textContent=people;
@@ -14,8 +49,19 @@ document.querySelectorAll('.demo-carousel').forEach(demo=>{
  }
  incoming.addEventListener('input',simulate);team.addEventListener('input',simulate);simulate();
  let step=0;const buttons=[...demo.querySelectorAll('[data-step]')],feedback=demo.querySelector('.workflow-feedback'),progress=demo.querySelector('.workflow-progress');
+ const hints=de?[
+ 'Welche Entscheidung soll die Übersicht ermöglichen? Beginnen Sie dort.',
+ 'Würden zwei Teams dieselbe Kennzahl gleich berechnen? Prüfen Sie die Grundlage.',
+ 'Die Daten sind geprüft. Machen Sie den Vergleich jetzt sichtbar.',
+ 'Vor der Freigabe sollte jemand die Interpretation prüfen.'
+ ]:[
+ 'What decision should the dashboard support? Start there.',
+ 'Would two teams calculate this metric the same way? Check the inputs first.',
+ 'The inputs are ready. Now make the comparison visible.',
+ 'Someone needs to check the interpretation before it is released.'
+ ];
  buttons.forEach(button=>button.addEventListener('click',()=>{
-  if(Number(button.dataset.step)!==step){feedback.textContent=de?'Noch nicht. Zuerst die Frage definieren, dann die Datengrundlage prüfen, visualisieren und die Ergebnisse überprüfen.':'Not yet. Define the question first, then check the data, build the visual summary and review the findings.';return;}
+  if(Number(button.dataset.step)!==step){feedback.textContent=hints[step];return;}
   const li=document.createElement('li');li.textContent=button.textContent;progress.append(li);button.disabled=true;step++;
   feedback.textContent=step===4?(de?'Abgeschlossen: Der Ablauf verbindet ein klares Ziel mit geprüften Daten und überprüfbaren Ergebnissen.':'Complete: this workflow connects a clear purpose with checked data and reviewable findings.'):(de?'Richtig. Wählen Sie den nächsten Schritt.':'Correct. Choose the next step.');
  }));
@@ -26,7 +72,19 @@ document.querySelectorAll('.demo-carousel').forEach(demo=>{
 document.querySelectorAll('.demo-carousel').forEach(demo=>{
  const de=demo.dataset.demoLanguage==='de',seen=new Set();
  const clues=de?['Bestelleingang: 98 % der Bestellungen werden innerhalb von 5 Minuten bestätigt.','Verpackung: 40 Bestellungen pro Stunde treffen ein; das Team verpackt 25.','Abholung: Der Kurier kommt täglich pünktlich. Nicht verpackte Bestellungen bleiben zurück.']:['Order entry: 98% of orders are confirmed within 5 minutes.','Packing: 40 orders arrive per hour; the team packs 25.','Pickup: the courier arrives on time each day. Unpacked orders are left behind.'];
- demo.querySelectorAll('[data-clue]').forEach(b=>b.addEventListener('click',()=>{seen.add(Number(b.dataset.clue));b.setAttribute('aria-pressed','true');demo.querySelector('.clue-output').textContent=clues[Number(b.dataset.clue)];}));
+ const log=demo.querySelector('.clue-output');
+ const first=log.textContent;
+ const clueButtons=[...demo.querySelectorAll('[data-clue]')];
+ const feedback=demo.querySelector('.diagnosis-feedback');
+ clueButtons.forEach(b=>b.addEventListener('click',()=>{
+  seen.add(Number(b.dataset.clue));b.setAttribute('aria-pressed','true');
+  log.textContent=[...seen].map(i=>'• '+clues[i]).join('\n');
+  feedback.textContent='';
+ }));
+ const clear=document.createElement('button');clear.type='button';
+ clear.textContent=de?'Fall neu starten':'Restart case';
+ feedback.after(clear);
+ clear.onclick=()=>{seen.clear();log.textContent=first;feedback.textContent='';clueButtons.forEach(b=>b.setAttribute('aria-pressed','false'));clueButtons[0].focus()};
  demo.querySelectorAll('[data-cause]').forEach(b=>b.addEventListener('click',()=>{
   demo.querySelector('.diagnosis-feedback').textContent=seen.size<3?(de?'Prüfen Sie zuerst alle drei Hinweise. Eine plausible Vermutung reicht noch nicht aus.':'Inspect all three clues first. A plausible guess is not enough yet.'):
   Number(b.dataset.cause)===1?(de?'Die Verpackung ist der erkennbare Engpass: 15 Bestellungen pro Stunde bleiben unbearbeitet. Prüfen Sie Kapazität und Ablauf, bevor Sie eine Lösung auswählen.':'Packing is the visible bottleneck: 15 orders per hour remain unhandled. Investigate capacity and workflow before selecting a remedy.'):(de?'Die Hinweise stützen diese Ursache nicht. Vergleichen Sie das eingehende Volumen mit der Verpackungskapazität.':'The evidence does not support this cause. Compare incoming demand with packing capacity.');
@@ -78,7 +136,13 @@ document.querySelectorAll('.rehearsal-studio').forEach(studio=>{
   labels.forEach((label,i)=>{const item=document.createElement('div');item.className='studio-feedback-item';const heading=document.createElement('h5');heading.textContent=label;const quote=document.createElement('blockquote');quote.textContent=selects[i].selectedOptions[0].textContent;const explanation=document.createElement('p');explanation.textContent=data.feedback[i][choices[i]];item.append(heading,quote,explanation);metrics.append(item);});
   studio.querySelector('.studio-coach').textContent=combinations[quality[0]*4+quality[1]*2+quality[2]]+' '+data.profile[profile];
  }
- studio.querySelector('.studio-test').addEventListener('click',test);
+ studio.querySelector('.studio-test').addEventListener('click',()=>{
+  test();review.tabIndex=-1;review.focus({preventScroll:true});review.scrollIntoView({block:'start'});
+ });
+ const revise=document.createElement('button');
+ revise.type='button';revise.textContent=de?'Selbst überarbeiten':'Revise it myself';
+ studio.querySelector('.studio-revise').before(revise);
+ revise.onclick=()=>{draft();selects[0].focus({preventScroll:true});studio.querySelector('.studio-builder').scrollIntoView({block:'start'})};
  studio.querySelector('.studio-revise').addEventListener('click',()=>{selects.forEach((s,i)=>{if(!Number(s.selectedOptions[0].dataset.quality))s.value=String(profile===2?(i===0?4:i===1?2:4):profile===1?(i===0?4:i===1?4:2):(i===0?2:1));});draft();test();});
  const hear=studio.querySelector('.studio-hear');if(!('speechSynthesis' in window))hear.hidden=true;
  hear.addEventListener('click',()=>{window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(studio.querySelector('.studio-draft-text').textContent);u.lang=de?'de-DE':'en-GB';window.speechSynthesis.speak(u);});
